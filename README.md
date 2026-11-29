@@ -13,7 +13,7 @@ No plano gratuito, a API "dorme" depois de um tempo sem uso: a primeira pergunta
 
 ## Etapa atual
 
-Na Aula 3, o FinBot utiliza LangGraph com memória de curto prazo (`MongoDBSaver` / checkpointer), memória de longo prazo (perfil do usuário no MongoDB Atlas), histórico de conversas na barra lateral do Streamlit e prompts versionados no Langfuse.
+Na Aula 5, o FinBot ganhou RAG (Retrieval-Augmented Generation): ele busca respostas em documentos (textos sobre investimentos e PDFs oficiais da B3) e cita a fonte entre colchetes, como `[tesouro_direto.md]`. A busca é uma ferramenta do agente (`buscar_documentos`): o próprio agente decide quando consultar os documentos. Os documentos são quebrados em pedaços, vetorizados com TF-IDF e guardados na coleção `chunks` do MongoDB Atlas. As ferramentas de mercado da Aula 4 (Banco Central e brapi) e a memória no MongoDB continuam funcionando.
 
 ## Requisitos
 
